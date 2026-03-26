@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop the Collection — Bayne & Co Timepieces</title>
+  <meta name="description" content="Browse our curated collection of pre-owned and new luxury timepieces — Rolex, Patek Philippe, A. Lange & Söhne, IWC, Omega, and more.">
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="site-nav" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Bayne & Co Timepieces home">
+      <img src="images/logo/bayne-logo.svg" alt="Bayne & Co" width="36" height="36">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Bayne &amp; Co</span>
+        <span class="nav-logo-sub">Timepieces</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+        <span class="cart-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count"></span>
+        </span>
+        <span>Cart</span>
+      </a>
+      <button class="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" role="dialog" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="about.html#contact">Contact</a>
+  <a href="cart.html" class="mobile-nav-cart">Cart</a>
+</div>
+
+<!-- Page Header -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <p class="eyebrow">Our Inventory</p>
+    <h1>The Collection</h1>
+  </div>
+</header>
+
+<!-- Shop Layout -->
+<main class="shop-layout">
+
+  <!-- Filter Bar -->
+  <div class="filter-bar" role="search" aria-label="Filter and sort watches">
+    <div class="filter-groups">
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-brand">Brand</label>
+        <select id="filter-brand" class="filter-select" aria-label="Filter by brand">
+          <option value="">All Brands</option>
+          <!-- Populated by shop.js -->
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-price">Price</label>
+        <select id="filter-price" class="filter-select" aria-label="Filter by price range">
+          <option value="">Any Price</option>
+          <option value="under-5000">Under $5,000</option>
+          <option value="5000-10000">$5,000 – $10,000</option>
+          <option value="10000-25000">$10,000 – $25,000</option>
+          <option value="over-25000">Over $25,000</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-movement">Movement</label>
+        <select id="filter-movement" class="filter-select" aria-label="Filter by movement type">
+          <option value="">Any Movement</option>
+          <option value="Automatic">Automatic</option>
+          <option value="Manual Wind">Manual Wind</option>
+          <option value="Quartz">Quartz</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="filter-condition">Condition</label>
+        <select id="filter-condition" class="filter-select" aria-label="Filter by condition">
+          <option value="">Any Condition</option>
+          <option value="New">New</option>
+          <option value="Pre-Owned">Pre-Owned</option>
+          <option value="Vintage">Vintage</option>
+        </select>
+      </div>
+
+      <button id="filter-reset" class="filter-reset" aria-label="Reset all filters">Clear All</button>
+    </div>
+
+    <div class="sort-group">
+      <span class="results-count" id="results-count" aria-live="polite"></span>
+      <div class="filter-group">
+        <label class="filter-label" for="sort-select">Sort</label>
+        <select id="sort-select" class="filter-select" aria-label="Sort products">
+          <option value="default">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="newest">Newest Year</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Filter Tags -->
+  <div id="active-filters" class="active-filters" role="list" aria-label="Active filters"></div>
+
+  <!-- Product Grid -->
+  <div id="shop-grid" class="shop-grid" aria-label="Product grid" aria-live="polite">
+    <!-- Rendered by shop.js -->
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo/bayne-logo.svg" alt="Bayne & Co" width="32" height="32">
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Bayne &amp; Co</span>
+          <span class="nav-logo-sub">Timepieces</span>
+        </div>
+      </a>
+      <p>Collector-to-collector luxury timepieces. Lafayette, California.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <a href="mailto:scott@baynechrono.com">scott@baynechrono.com</a>
+      </div>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 011 4.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <a href="tel:+15106981911">(510) 698-1911</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">&copy; 2025 Bayne &amp; Co Timepieces. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

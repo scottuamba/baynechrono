@@ -1,0 +1,321 @@
+/* ============================================================
+   BAYNE & CO TIMEPIECES — main.css
+   Global styles, CSS variables, typography, base layout
+   ============================================================ */
+
+/* ---- Google Fonts are loaded in HTML <head> ---- */
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  --bg-primary: #0E0E0E;
+  --bg-secondary: #161616;
+  --bg-card: #1A1A1A;
+  --text-primary: #F5F0E8;
+  --text-secondary: #A09A8E;
+  --accent-gold: #B8A062;
+  --accent-gold-light: #D4BC82;
+  --border-subtle: rgba(184, 160, 98, 0.2);
+  --border-mid: rgba(184, 160, 98, 0.4);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', 'DM Sans', system-ui, sans-serif;
+
+  --nav-height: 76px;
+  --max-width: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --transition-fast: 0.18s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  --radius-sm: 2px;
+  --radius-base: 4px;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.65;
+  min-height: 100vh;
+  cursor: none; /* replaced by custom cursor */
+  overflow-x: hidden;
+}
+
+/* ---- Custom Cursor ---- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--accent-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+  opacity: 0;
+}
+
+.cursor.visible { opacity: 1; }
+.cursor.expanded { width: 40px; height: 40px; opacity: 0.6; }
+
+/* ---- Typography ---- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 300; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 400; }
+h4 { font-size: 1.125rem; font-weight: 400; }
+
+p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover { color: var(--accent-gold); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+ul, ol { list-style: none; }
+
+button {
+  cursor: none;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+/* ---- Utility: Label / Eyebrow ---- */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+/* ---- Utility: Section Wrapper ---- */
+.section {
+  padding: clamp(4rem, 8vw, 8rem) var(--gutter);
+}
+
+.section--alt {
+  background-color: var(--bg-secondary);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+/* ---- Utility: Section Header ---- */
+.section-header {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+.section-header h2 {
+  margin-top: 0.5rem;
+}
+
+/* ---- Divider ---- */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--accent-gold);
+  margin: 1.25rem 0;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  border: 1px solid var(--accent-gold);
+}
+
+.btn-primary:hover {
+  background: var(--accent-gold-light);
+  border-color: var(--accent-gold-light);
+  color: var(--bg-primary);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-mid);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-gold);
+  border: 1px solid transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn-ghost::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent-gold);
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.btn-ghost:hover::after { transform: scaleX(1); }
+
+/* ---- Page Fade-In ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-in {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.animate-in-delay-1 { animation-delay: 0.1s; }
+.animate-in-delay-2 { animation-delay: 0.2s; }
+.animate-in-delay-3 { animation-delay: 0.3s; }
+.animate-in-delay-4 { animation-delay: 0.4s; }
+
+/* ---- Toast notification ---- */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-gold);
+  color: var(--text-primary);
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  z-index: 1000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 320px;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ---- Condition badges ---- */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.7em;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.badge--new      { background: rgba(184,160,98,0.15); color: var(--accent-gold); border: 1px solid var(--border-subtle); }
+.badge--preowned { background: rgba(160,154,142,0.12); color: var(--text-secondary); border: 1px solid rgba(160,154,142,0.2); }
+.badge--vintage  { background: rgba(184,160,98,0.08); color: var(--accent-gold-light); border: 1px solid var(--border-subtle); }
+
+/* ---- Horizontal rule ---- */
+hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2rem 0;
+}
+
+/* ---- Scroll reveal (JS hooks) ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Responsive helpers ---- */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor { display: none; }
+}
+
+/* ---- Page overlay (nav) ---- */
+.page-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14,14,14,0.85);
+  z-index: 89;
+  backdrop-filter: blur(4px);
+}
+
+.page-overlay.active { display: block; }

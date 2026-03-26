@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Detail — Bayne & Co Timepieces</title>
+  <meta name="description" content="Pre-owned luxury timepiece available at Bayne & Co Timepieces, Lafayette, CA.">
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="site-nav scrolled" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" aria-label="Bayne & Co Timepieces home">
+      <img src="images/logo/bayne-logo.svg" alt="Bayne & Co" width="36" height="36">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Bayne &amp; Co</span>
+        <span class="nav-logo-sub">Timepieces</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="about.html#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+        <span class="cart-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          <span class="cart-count"></span>
+        </span>
+        <span>Cart</span>
+      </a>
+      <button class="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" role="dialog" aria-label="Mobile navigation">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="about.html">About</a>
+  <a href="about.html#contact">Contact</a>
+  <a href="cart.html" class="mobile-nav-cart">Cart</a>
+</div>
+
+<!-- Main Product Layout -->
+<main class="product-detail">
+  <div class="product-layout container">
+
+    <!-- Gallery (Left) -->
+    <div class="product-gallery">
+      <div class="gallery-main" id="gallery-main" role="button" aria-label="View full image" tabindex="0">
+        <!-- Rendered by product.js -->
+      </div>
+      <div class="gallery-thumbs" id="gallery-thumbs" role="list">
+        <!-- Rendered by product.js -->
+      </div>
+    </div>
+
+    <!-- Product Info (Right) -->
+    <div class="product-info">
+
+      <nav class="product-breadcrumb" aria-label="Breadcrumb">
+        <a href="shop.html">Collection</a>
+        <span>›</span>
+        <span id="bc-brand"></span>
+        <span>›</span>
+        <span id="bc-model"></span>
+      </nav>
+
+      <div id="product-brand" class="product-brand"></div>
+      <h1 id="product-title" class="product-title"></h1>
+      <div id="product-ref" class="product-ref"></div>
+
+      <div class="product-meta-row">
+        <div id="product-price" class="product-price"></div>
+        <span id="product-condition" class="badge"></span>
+      </div>
+
+      <div class="product-ctas">
+        <button id="btn-add-to-cart" class="btn btn-primary">Add to Cart</button>
+        <a id="btn-inquire" href="mailto:scott@baynechrono.com" class="btn btn-outline">Inquire About This Watch</a>
+      </div>
+
+      <!-- Specs -->
+      <h3 style="font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.75rem;">Specifications</h3>
+      <table class="specs-table" aria-label="Watch specifications">
+        <tbody>
+          <tr><td>Movement</td><td id="spec-movement"></td></tr>
+          <tr><td>Case Size</td><td id="spec-case-size"></td></tr>
+          <tr><td>Case Material</td><td id="spec-case-material"></td></tr>
+          <tr><td>Bracelet / Strap</td><td id="spec-bracelet"></td></tr>
+          <tr><td>Crystal</td><td id="spec-crystal"></td></tr>
+          <tr><td>Water Resistance</td><td id="spec-water-resistance"></td></tr>
+          <tr><td>Year</td><td id="spec-year"></td></tr>
+          <tr><td>Reference</td><td id="spec-reference"></td></tr>
+          <tr><td>Condition</td><td id="spec-condition"></td></tr>
+        </tbody>
+      </table>
+
+      <!-- Description -->
+      <div class="product-description">
+        <h3 style="font-size:0.65rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.75rem;">About This Watch</h3>
+        <p id="product-description"></p>
+      </div>
+
+      <!-- Authentication -->
+      <div class="product-auth" role="note" aria-label="Authentication details">
+        <svg class="product-auth-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        <div class="product-auth-text">
+          <strong>Authentication &amp; Provenance</strong>
+          <p id="product-auth-text"></p>
+        </div>
+      </div>
+
+      <!-- Accordions -->
+      <div class="product-accordions">
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Shipping &amp; Handling
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>All timepieces are shipped fully insured via FedEx Priority Overnight in secure, discreet packaging. Domestic shipping is complimentary on all orders. International shipping available — contact us for a quote. Each watch is carefully wrapped and accompanied by a certificate of authentication.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            Returns &amp; Guarantee
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>We stand behind every piece we sell. If you are not completely satisfied with your purchase, contact us within 3 days of receipt for a full refund. Watches must be returned in the same condition as received. We are enthusiasts who value relationships over transactions — we'll make it right.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            In-Person Viewing
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">
+              <p>We welcome in-person viewings at our location in Lafayette, CA. Call us at <a href="tel:+15106981911" style="color:var(--accent-gold)">(510) 698-1911</a> or email <a href="mailto:scott@baynechrono.com" style="color:var(--accent-gold)">scott@baynechrono.com</a> to arrange an appointment. There is nothing quite like examining a fine watch in person.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- / accordions -->
+
+    </div>
+    <!-- / product-info -->
+
+  </div>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <img id="lightbox-img" src="" alt="" class="lightbox-img">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Close lightbox">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <img src="images/logo/bayne-logo.svg" alt="Bayne & Co" width="32" height="32">
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Bayne &amp; Co</span>
+          <span class="nav-logo-sub">Timepieces</span>
+        </div>
+      </a>
+      <p>Collector-to-collector luxury timepieces. Lafayette, California.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <a href="mailto:scott@baynechrono.com">scott@baynechrono.com</a>
+      </div>
+      <div class="footer-contact-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.63 19.79 19.79 0 011 4.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <a href="tel:+15106981911">(510) 698-1911</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">&copy; 2025 Bayne &amp; Co Timepieces. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
